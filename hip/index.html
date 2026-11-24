@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hip & Sciatica Routine · Rishi Sareen</title>
+<style>
+  :root{
+    --bg:#f7f6f3; --card:#ffffff; --ink:#1d1d1b; --muted:#6b6a66; --line:#e6e3dc;
+    --accent:#0f766e; --accent-soft:#e3f1ef; --warn:#b42318; --warn-soft:#fdecea; --amber:#9a6700; --amber-soft:#fff4d6;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#121212; --card:#1c1c1c; --ink:#eceae5; --muted:#a3a19b; --line:#2e2d2a;
+      --accent:#4fd1c5; --accent-soft:#16302d; --warn:#ff8a80; --warn-soft:#3a1d1b; --amber:#f5c451; --amber-soft:#332a12; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  main{max-width:720px;margin:0 auto;padding:28px 18px 64px}
+  h1{font-size:1.75rem;line-height:1.2;margin:0 0 6px}
+  h2{font-size:1.2rem;margin:36px 0 10px}
+  .sub{color:var(--muted);margin:0 0 20px}
+  .rules{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+  .rules ul{margin:6px 0 0;padding-left:20px}
+  .rules li{margin:4px 0}
+  .tabs{display:flex;gap:8px;margin:28px 0 14px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5}
+  .tab{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 8px;font:inherit;font-weight:600;cursor:pointer}
+  .tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  @media (prefers-color-scheme: dark){ .tab[aria-selected="true"]{color:#0b1f1d} }
+  .panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+  .panel-head p{margin:0;color:var(--muted)}
+  .progress{font-weight:600;color:var(--accent);white-space:nowrap}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+  .row{display:flex;gap:12px;align-items:flex-start}
+  .row input{width:22px;height:22px;margin-top:3px;accent-color:var(--accent);flex:none}
+  .name{font-weight:650;margin:0}
+  .dose{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 8px;font-size:.88rem;font-weight:600;margin:4px 0 6px}
+  .cue{margin:0}
+  .done .name,.done .cue{opacity:.55}
+  .thumb{flex:none;width:68px;height:100px;border-radius:9px;overflow:hidden;position:relative;border:0;padding:0;background:#000;cursor:pointer}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block;opacity:.9}
+  .thumb::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-40%,-50%);border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+  .credit{font-size:.82rem;color:var(--muted);margin:6px 0 0}
+  .credit a{color:inherit}
+  #player{position:fixed;inset:0;background:#0b0b0b;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:50;padding:16px}
+  #player video{max-width:100%;max-height:calc(100vh - 110px);border-radius:10px;background:#000}
+  #player .bar{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:520px;color:#eee;margin-bottom:10px;gap:12px}
+  #player .bar b{font-size:1rem}
+  #player button{background:#fff;color:#111;border:0;border-radius:999px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer}
+  #player .src{color:#aaa;font-size:.85rem;margin-top:10px}
+  #player .src a{color:#ccc}
+  .note{font-size:.9rem;color:var(--muted)}
+  .box{border-radius:12px;padding:14px 18px;margin:12px 0}
+  .box h3{margin:0 0 6px;font-size:1rem}
+  .box ul{margin:4px 0 0;padding-left:20px}
+  .box li{margin:3px 0}
+  .red{background:var(--warn-soft);border:1px solid var(--warn)}
+  .red h3{color:var(--warn)}
+  .amber{background:var(--amber-soft);border:1px solid var(--amber)}
+  .amber h3{color:var(--amber)}
+  .plain{background:var(--card);border:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;font-size:.95rem}
+  td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+  footer{margin-top:40px;color:var(--muted);font-size:.85rem}
+  .thumbs{display:flex;gap:6px;flex:none}
+  .thumb .tag{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);color:#fff;font-size:.68rem;padding:2px 4px;text-align:center}
+  .links{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+  .links a{border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;border-radius:999px;padding:6px 12px;font-size:.9rem;font-weight:600}
+  .links a:hover{border-color:var(--accent);color:var(--accent)}
+  [hidden]{display:none !important}
+</style>
+</head>
+<body>
+<main>
+  <h1>Hip &amp; Sciatica Routine</h1>
+  <p class="sub">Rotation every morning, single-leg strength every other evening. It runs alongside my daily Mobility and Glute Activation routines, so nothing here repeats them.</p>
+
+  <section class="rules" aria-label="Rules">
+    <strong>Rules</strong>
+    <ul>
+      <li><b>Pain rule:</b> up to 3/10 during an exercise is fine if it's back to normal by the next morning.</li>
+      <li><b>Hard stop:</b> if a move sends pain or tingling down the leg, stop it for the day.</li>
+      <li><b>Tempo:</b> slow and controlled, within a comfortable range. Work both sides.</li>
+      <li><b>Bad day</b> (morning pain 5/10 or more, or a run flared it): skip this page and do only the Mobility routine.</li>
+    </ul>
+  </section>
+
+  <nav class="links" aria-label="Related routines">
+    <a href="/mobility.html">Mobility routine →</a>
+    <a href="/glute.html">Glute activation →</a>
+  </nav>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-panel="morning">Morning · daily</button>
+    <button class="tab" role="tab" data-panel="strength">Strength · alt. days</button>
+  </div>
+
+  <section id="morning" class="panel" role="tabpanel">
+    <div class="panel-head"><p>Hip rotation and range · about 6 min</p><span class="progress"></span></div>
+    <div class="list"></div>
+  </section>
+  <section id="strength" class="panel" role="tabpanel" hidden>
+    <div class="panel-head"><p>My physio's single-leg set · 3 × 10 per side · about 15 min</p><span class="progress"></span></div>
+    <div class="list"></div>
+    <p class="note">Every other day, so the legs recover between sessions. On a run day, do it after the run or skip it.</p>
+  </section>
+
+  <h2>Progressing</h2>
+  <div class="box plain">
+    <ul style="margin:0">
+      <li>Move up only after 2 weeks where pain stays at 3/10 or less. Change one thing at a time.</li>
+      <li><b>Split squat:</b> heavier band, or a heavier dumbbell.</li>
+      <li><b>Single-leg RDL:</b> let go of the support, then hold a dumbbell.</li>
+      <li><b>90/90 lift-off:</b> lift higher, then try it with your hands off the floor.</li>
+    </ul>
+  </div>
+
+  <h2>Running days</h2>
+  <div class="box plain">
+    <p style="margin:0">The morning set doubles as a pre-run warm-up. A run is fine if pain stays at 3/10 or less during it and is back to normal by the next morning. If not, shorten or ease the next one.</p>
+  </div>
+
+  <h2>Video credits</h2>
+  <table id="credits"></table>
+  <p class="note">Morning clips are shared with each creator's permission and trimmed to the relevant part. Strength clips are from my own physio sessions.</p>
+
+  <footer>Personal routine, built from my doctor's and physio's advice. Not medical advice.</footer>
+
+  <div id="player" hidden role="dialog" aria-modal="true" aria-label="Exercise demo">
+    <div class="bar"><b id="ptitle"></b><button id="pclose">Close</button></div>
+    <video id="pvideo" controls playsinline loop preload="none"></video>
+    <div class="src" id="psrc"></div>
+  </div>
+</main>
+
+<script>
+// clips: [{v: file name in videos/ and posters/, tag: label on the thumbnail}]; snd = clip keeps its sound.
+const EX = {
+  morning: [
+    {id:"m1", name:"90/90 hip switch", dose:"8 each way, slow", cue:"Hands behind you, chest tall and facing forward. Let one knee lead and the other follow.", clips:[{v:"90-90-hip-switch", snd:true}], ig:"DdmlrQ-KONw", by:"Megan Burnett"},
+    {id:"m2", name:"90/90 internal-rotation lift-off", dose:"2 × 6 per side", cue:"In 90/90, lift the back knee and shin by turning the thigh in. Don't lean away.", clips:[{v:"90-90-lift-off"}], ig:"DeSYFWTSXGM", by:"Sculpt Daily (Deanna & Joy)"},
+    {id:"m3", name:"Adductor rock-back", dose:"8 per side", cue:"On all fours, one leg straight out to the side. Rock your hips back with a long spine, and stop before the groin pinches.", clips:[{v:"adductor-rock-back"}], ig:"DeSYFWTSXGM", by:"Sculpt Daily (Deanna & Joy)"},
+    {id:"m4", name:"Standing hip circles (CARs), hand on the wall", dose:"3 slow circles each way, per side", cue:"Knee up, open it out, turn it back, sweep down. Your pelvis and trunk stay still.", clips:[{v:"hip-cars"}], ig:"DeP-FU6T7Ht", by:"Dr. Luci Litton, PT, DPT"}
+  ],
+  strength: [
+    {id:"s1", name:"Bulgarian split squat, leaning forward", dose:"3 × 10 per side", cue:"Back foot on a bench, chest leaning over the front thigh. Lower until the back knee nears the floor, then drive up through the front heel. Front knee tracks over the toes, pelvis level. Load it with a band under the front foot, or a dumbbell.", clips:[{v:"physio-split-squat-band", snd:true, tag:"Band"},{v:"physio-split-squat-dumbbell", snd:true, tag:"Dumbbell"}], by:"Physio session, 15 Oct"},
+    {id:"s2", name:"Single-leg RDL, back foot on the wall", dose:"3 × 10 per side", cue:"Stand a short step from the wall and press the free foot flat against it behind you. Hinge forward on the standing leg, reaching down the shin, then stand tall. Hold a foam roller or chair for balance at first.", clips:[{v:"physio-sl-rdl-supported", snd:true, tag:"Supported"},{v:"physio-sl-rdl", snd:true, tag:"Free"}], by:"Physio session, 22 Sep"},
+    {id:"s3", name:"Banded single-leg mini-squat", dose:"3 × 10 per side", cue:"Band around the standing knee, anchored to the side so it pulls the knee in. Hands on hips, small squat on one leg, and keep the knee over the middle of the foot against the pull.", clips:[{v:"physio-banded-mini-squat", snd:true}], by:"Physio session, 22 Sep"},
+    {id:"s4", name:"Hip airplane, knee on a foam roller", dose:"3 × 10 per side", cue:"Stand on one leg beside the wall, the other knee resting on a foam roller held against it. Arms crossed. Slowly turn your pelvis and chest open and back over the standing hip.", clips:[{v:"physio-airplane-roller", snd:true}], by:"Physio session, 22 Sep"}
+  ]
+};
+
+const igUrl = c => `https://www.instagram.com/reel/${c}/`;
+const d = new Date(), today = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const store = {
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  set(k,v){ try{ v===null ? localStorage.removeItem(k) : localStorage.setItem(k,v); }catch(e){} }
+};
+
+// One shared full-screen player.
+const P = document.getElementById('player'), PV = document.getElementById('pvideo');
+function openPlayer(ex, clip){
+  document.getElementById('ptitle').textContent = ex.name + (clip.tag ? ` · ${clip.tag}` : '');
+  document.getElementById('psrc').innerHTML = ex.ig
+    ? `Demo by ${ex.by} · <a href="${igUrl(ex.ig)}" target="_blank" rel="noopener">original</a>${clip.snd ? '' : ' · no sound'}`
+    : `${ex.by}${clip.snd ? '' : ' · no sound'}`;
+  PV.muted = !clip.snd;
+  PV.poster = `posters/${clip.v}.jpg`;
+  PV.src = `videos/${clip.v}.mp4`;
+  P.hidden = false; document.body.style.overflow='hidden';
+  PV.play().catch(()=>{});
+}
+function closePlayer(){ PV.pause(); PV.removeAttribute('src'); PV.load(); P.hidden = true; document.body.style.overflow=''; }
+document.getElementById('pclose').addEventListener('click', closePlayer);
+P.addEventListener('click', e=>{ if(e.target===P) closePlayer(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !P.hidden) closePlayer(); });
+
+function card(ex, panelId){
+  const el=document.createElement('div'); el.className='card';
+  const key=`hip-${today}-${ex.id}`;
+  const checked = store.get(key)==='1';
+  if(checked) el.classList.add('done');
+  const thumbs = ex.clips.map((c,i)=>`<button class="thumb" data-i="${i}" aria-label="Play demo: ${ex.name}${c.tag?' ('+c.tag+')':''}"><img src="posters/${c.v}.jpg" alt="" loading="lazy">${c.tag?`<span class="tag">${c.tag}</span>`:''}</button>`).join('');
+  el.innerHTML = `
+    <div class="row">
+      <input type="checkbox" aria-label="Done today" ${checked?'checked':''}>
+      <div style="flex:1;min-width:0">
+        <p class="name">${ex.name}</p>
+        <span class="dose">${ex.dose}</span>
+        <p class="cue">${ex.cue}</p>
+        <p class="credit">Demo: ${ex.by}</p>
+        ${ex.clips.length>1 ? `<div class="thumbs" style="margin-top:10px">${thumbs}</div>` : ''}
+      </div>
+      ${ex.clips.length>1 ? '' : `<div class="thumbs">${thumbs}</div>`}
+    </div>`;
+  const cb=el.querySelector('input');
+  cb.addEventListener('change', ()=>{ store.set(key, cb.checked?'1':null); el.classList.toggle('done', cb.checked); updateProgress(panelId); });
+  el.querySelectorAll('.thumb').forEach(b=>b.addEventListener('click', ()=>openPlayer(ex, ex.clips[+b.dataset.i])));
+  return el;
+}
+
+function updateProgress(id){
+  const p=document.getElementById(id);
+  const boxes=[...p.querySelectorAll('input[type=checkbox]')];
+  p.querySelector('.progress').textContent = `${boxes.filter(b=>b.checked).length}/${boxes.length} done today`;
+}
+
+for(const id of ['morning','strength']){
+  const list=document.querySelector(`#${id} .list`);
+  EX[id].forEach(ex=>list.appendChild(card(ex,id)));
+  updateProgress(id);
+}
+
+// Tabs: opens on Morning before 2 pm, Strength after.
+const tabs=[...document.querySelectorAll('.tab')];
+function select(name){
+  tabs.forEach(t=>t.setAttribute('aria-selected', t.dataset.panel===name ? 'true':'false'));
+  document.querySelectorAll('.panel').forEach(p=>p.hidden = p.id!==name);
+}
+tabs.forEach(t=>t.addEventListener('click', ()=>select(t.dataset.panel)));
+select(new Date().getHours() < 14 ? 'morning' : 'strength');
+
+// Credits: one row per Instagram creator.
+const byCreator = new Map();
+EX.morning.forEach(ex=>{
+  if(!byCreator.has(ex.by)) byCreator.set(ex.by, new Map());
+  const m=byCreator.get(ex.by), n=ex.name.split(',')[0].replace(/ \(.*\)/,'');
+  m.set(ex.ig, m.has(ex.ig) ? m.get(ex.ig)+' + '+n.toLowerCase() : n);
+});
+document.getElementById('credits').innerHTML = [...byCreator].map(([by,reels])=>
+  `<tr><td>${by}</td><td>${[...reels].map(([ig,n])=>`<a href="${igUrl(ig)}" target="_blank" rel="noopener">${n}</a>`).join(', ')}</td></tr>`).join('');
+</script>
+</body>
+</html>
