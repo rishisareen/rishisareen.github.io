@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gear for Niseko and Sapporo</title>
+<style>
+:root {
+  --bg: #F2F2F7; --card: #FFFFFF; --label: #1D1D1F; --secondary: #6E6E73; --tertiary: #8E8E93;
+  --separator: rgba(60, 60, 67, 0.16); --fill: rgba(118, 118, 128, 0.12);
+  --blue: #0066CC; --blue-soft: rgba(0, 122, 255, 0.10);
+  --orange: #B25000; --orange-soft: rgba(255, 149, 0, 0.14);
+  --green: #1F7A35; --green-soft: rgba(52, 199, 89, 0.14);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000; --card: #1C1C1E; --label: #F5F5F7; --secondary: #98989D; --tertiary: #8E8E93;
+    --separator: rgba(84, 84, 88, 0.55); --fill: rgba(118, 118, 128, 0.24);
+    --blue: #3D9BFF; --blue-soft: rgba(10, 132, 255, 0.18);
+    --orange: #FF9F0A; --orange-soft: rgba(255, 159, 10, 0.16);
+    --green: #30D158; --green-soft: rgba(48, 209, 88, 0.16);
+    --shadow: none; color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 76px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0; background: var(--bg); color: var(--label); font-family: var(--font);
+  font-size: 16px; line-height: 1.45; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%;
+}
+a { color: var(--blue); text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 8px; }
+.wrap {
+  max-width: 680px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-top: max(24px, env(safe-area-inset-top, 0px));
+  padding-bottom: 64px;
+}
+.back { display: inline-flex; align-items: center; gap: 4px; font-size: 17px; padding: 8px 0; }
+.back svg { width: 12px; height: 20px; }
+.top { display: grid; gap: 6px; margin-top: 8px; }
+.pill {
+  justify-self: start; font-size: 13px; font-weight: 600; color: var(--blue);
+  background: var(--blue-soft); padding: 4px 10px; border-radius: 999px;
+}
+h1 { font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: -0.02em; margin: 4px 0 0; }
+.sub { margin: 0; font-size: 17px; color: var(--secondary); }
+
+.seg-wrap { position: sticky; top: 0; z-index: 5; background: var(--bg); padding-block: 12px; margin-top: 16px; }
+.seg { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; padding: 2px; background: var(--fill); border-radius: 9px; }
+.seg a {
+  text-align: center; font-size: 13px; font-weight: 500; color: var(--label);
+  padding: 6px 2px; border-radius: 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+section { padding-top: 28px; display: grid; gap: 12px; }
+h2 { font-size: 22px; line-height: 28px; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
+.lead { margin: -4px 0 0; font-size: 15px; color: var(--secondary); }
+
+.group { background: var(--card); border-radius: 14px; box-shadow: var(--shadow); list-style: none; margin: 0; padding: 0; overflow: hidden; }
+.group > li { padding: 14px 16px; position: relative; display: grid; gap: 4px; }
+.group > li + li::before { content: ""; position: absolute; top: 0; left: 16px; right: 0; height: 1px; background: var(--separator); }
+.row-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.row-top b { font-size: 17px; font-weight: 600; min-width: 0; }
+.qty { flex: none; font-size: 13px; color: var(--secondary); font-variant-numeric: tabular-nums; }
+.group p { margin: 0; font-size: 15px; color: var(--secondary); }
+.group p strong { color: var(--label); font-weight: 600; }
+.price { font-size: 13px; color: var(--tertiary); font-variant-numeric: tabular-nums; }
+.badge { flex: none; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
+.badge.must { color: var(--green); background: var(--green-soft); }
+.badge.skip { color: var(--orange); background: var(--orange-soft); }
+
+/* Route */
+.step { grid-template-columns: 30px minmax(0, 1fr); column-gap: 12px; }
+.num {
+  width: 30px; height: 30px; border-radius: 50%; background: var(--blue-soft); color: var(--blue);
+  display: grid; place-items: center; font-size: 15px; font-weight: 700; grid-column: 1; grid-row: 1 / span 4; align-self: start;
+}
+.step > :not(.num) { grid-column: 2; }
+.step b { font-size: 17px; font-weight: 600; }
+.step .map { font-size: 15px; font-weight: 500; }
+
+.models { display: grid; gap: 8px; margin-top: 6px; }
+.model { background: var(--fill); border-radius: 10px; padding: 10px 12px; display: grid; gap: 2px; }
+.model b { font-size: 15px; font-weight: 600; }
+.model span { font-size: 13px; color: var(--secondary); }
+
+.check { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
+.check li { font-size: 15px; color: var(--secondary); padding-left: 22px; position: relative; }
+.check li::before {
+  content: ""; position: absolute; left: 2px; top: 6px; width: 10px; height: 6px;
+  border-left: 2px solid var(--green); border-bottom: 2px solid var(--green); transform: rotate(-45deg);
+}
+.check li.no::before { border: 0; content: "×"; color: var(--orange); font-weight: 700; top: -1px; left: 3px; width: auto; height: auto; transform: none; }
+
+footer { padding-top: 36px; text-align: center; font-size: 13px; color: var(--tertiary); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="2026-12-Japan.html#today"><svg viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 2 10l8 8"/></svg>Japan trip</a>
+
+  <header class="top">
+    <span class="pill">Shopping · Mon 14 Dec</span>
+    <h1>Gear for Niseko and Sapporo</h1>
+    <p class="sub">What to buy in Tokyo for all three of us, what to skip, and where to get it.</p>
+  </header>
+
+  <div class="seg-wrap">
+    <nav class="seg" aria-label="Sections">
+      <a href="#route">Route</a>
+      <a href="#ski">Ski</a>
+      <a href="#shoes">Shoes</a>
+      <a href="#socks">Socks</a>
+      <a href="#tips">Tips</a>
+    </nav>
+  </div>
+
+  <main>
+    <section id="route">
+      <h2>Where to go</h2>
+      <p class="lead">Kanda has almost everything. Shops open around 10:30–11:00.</p>
+      <ul class="group">
+        <li class="step">
+          <span class="num">1</span>
+          <b>Kanda-Ogawamachi ski street</b>
+          <p>Marunouchi line from Ginza to Awajicho, about 10 minutes, exit B7. The shops line Yasukuni-dori.</p>
+          <p><strong>Victoria</strong> (big flagship) · <strong>Ishii Sports</strong> · <strong>London Sports</strong> · <strong>Ski Shop Vail</strong> (English-speaking staff, good for goggle fitting) · <strong>Kojitusan</strong> (outdoor shop: hiking boots, merino socks).</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Ogawamachi+ski+shops+Yasukuni-dori+Tokyo">Open in Maps</a>
+        </li>
+        <li class="step">
+          <span class="num">2</span>
+          <b>Uniqlo Ginza</b>
+          <p>The 12-floor flagship near the hotel. Heattech base layers, fleece mid layers, Heattech socks.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Uniqlo+Ginza">Open in Maps</a>
+        </li>
+        <li class="step">
+          <span class="num">3</span>
+          <b>ABC-MART Grand Stage Ginza</b>
+          <p>Backup for boots, near the hotel at Ginza 2-3-7. The biggest ABC-MART, with a winter section.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=ABC-MART+Grand+Stage+Ginza">Open in Maps</a>
+        </li>
+        <li class="step">
+          <span class="num">4</span>
+          <b>Any drugstore or convenience store</b>
+          <p>Hand warmers ("kairo"), sunscreen, lip balm.</p>
+          <span></span>
+        </li>
+      </ul>
+    </section>
+
+    <section id="ski">
+      <h2>Ski stuff</h2>
+      <p class="lead">One of each per person.</p>
+      <ul class="group">
+        <li>
+          <div class="row-top"><b>Already rented in Niseko</b><span class="badge skip">Don't buy</span></div>
+          <p>Skis, ski boots, poles and helmets. <strong>Ski jacket and trousers:</strong> check whether Niseko rents them before buying here.</p>
+        </li>
+        <li>
+          <div class="row-top"><b>Waterproof ski gloves</b><span class="badge must">Most important</span></div>
+          <p>Beginners fall a lot and gloves get wet. Look for a waterproof label (Gore-Tex or a waterproof insert) and a long cuff.</p>
+          <span class="price">About ¥5,000–10,000</span>
+        </li>
+        <li>
+          <div class="row-top"><b>Goggles</b><span class="qty">×3</span></div>
+          <p>Try them on with a helmet in the shop so there's no gap. Niseko is often snowy and grey, so pick a <strong>low-light lens</strong> (yellow, rose or orange), not a dark mirrored one. Get an over-glasses ("OTG") pair for anyone who wears glasses.</p>
+          <span class="price">About ¥6,000–15,000</span>
+        </li>
+        <li>
+          <div class="row-top"><b>Neck warmer</b><span class="qty">×3</span></div>
+          <p>Fleece tube that pulls up over the nose on the lift.</p>
+          <span class="price">About ¥1,500–3,000</span>
+        </li>
+        <li>
+          <div class="row-top"><b>Thin beanie or balaclava</b><span class="qty">×3</span></div>
+          <p>It must fit under a helmet, so thin, not a chunky knit.</p>
+          <span class="price">About ¥2,000–4,000</span>
+        </li>
+        <li>
+          <div class="row-top"><b>Layers</b><span class="qty">Uniqlo</span></div>
+          <p>Heattech top and leggings as the base, a fleece in the middle, the ski jacket on top. No cotton T-shirts or jeans under ski wear.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="shoes">
+      <h2>Shoes</h2>
+      <p class="lead">Boots that work in the snow and back home in India.</p>
+      <ul class="group">
+        <li>
+          <div class="row-top"><b>Waterproof mid hiking boots</b><span class="badge must">×3</span></div>
+          <p>For walking around Niseko and Sapporo (ski boots are rented). Afterwards they're good for treks, the monsoon and Delhi winters, unlike real snow boots.</p>
+          <div class="models">
+            <div class="model"><b>Merrell Moab 3 Mid GTX</b><span>The safe pick. Comfortable, roomy fit.</span></div>
+            <div class="model"><b>Salomon X Ultra Mid GTX</b><span>Lighter and grippier. Narrower fit.</span></div>
+            <div class="model"><b>Keen Targhee Mid WP</b><span>Widest toe box, for wide feet.</span></div>
+          </div>
+          <ul class="check">
+            <li>Label says Gore-Tex or "bōsui" (fully waterproof), not just water-resistant</li>
+            <li>Mid height, so snow doesn't get in at the ankle</li>
+            <li>Try them on wearing thick socks</li>
+            <li>Ryan: leave a little room to grow</li>
+            <li>Bonus: a Vibram Arctic Grip sole grips ice better, but wears faster on Indian roads</li>
+          </ul>
+          <span class="price">About ¥18,000–28,000 a pair</span>
+        </li>
+        <li>
+          <div class="row-top"><b>Slip-on ice grips</b><span class="qty">×3</span></div>
+          <p>Rubber straps with small spikes that go over the boots. Sapporo pavements are sheet ice in December. Take them off indoors.</p>
+          <span class="price">About ¥1,000–2,000</span>
+        </li>
+        <li>
+          <div class="row-top"><b>Skip these</b><span class="badge skip">Avoid</span></div>
+          <ul class="check">
+            <li class="no">Fashion rubber boots: cold and slippery</li>
+            <li class="no">Uggs and fur-lined slip-ons: soak through</li>
+            <li class="no">Canvas or mesh sneakers: wet feet in minutes</li>
+          </ul>
+        </li>
+        <li>
+          <div class="row-top"><b>Merrell Trail Glove 8</b><span class="qty">Rishi</span></div>
+          <p>Barefoot running shoe for India, not for snow. Ask for it by name at Kanda or ABC-MART.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="socks">
+      <h2>Socks</h2>
+      <p class="lead">Merino wool or synthetic only. Never cotton: it stays wet, and wet feet get cold.</p>
+      <ul class="group">
+        <li>
+          <div class="row-top"><b>Ski socks</b><span class="qty">2 pairs each</span></div>
+          <p>Thin to medium, coming up over the calf so the ski boot doesn't rub. <strong>Only one pair inside a ski boot</strong>: doubled socks squeeze the foot and make it colder. Dry them on the hotel heater overnight.</p>
+          <p>Smartwool, Icebreaker, or mont-bell for cheaper. At Victoria and Ishii Sports, near the ski gear. Buy these first and wear them when trying on boots.</p>
+          <span class="price">About ¥2,000–3,500 a pair</span>
+        </li>
+        <li>
+          <div class="row-top"><b>Walking socks</b><span class="qty">2–3 pairs each</span></div>
+          <p>Medium or thick merino, crew length, for the hiking boots. One thick pair is better than two thin ones. Ishii Sports or Kojitusan, near the boots. Good for treks in India later.</p>
+          <span class="price">About ¥2,000–3,000 a pair</span>
+        </li>
+        <li>
+          <div class="row-top"><b>Heattech socks</b><span class="qty">Optional</span></div>
+          <p>Cheap warm socks for the city or for sleeping. Uniqlo Ginza.</p>
+          <span class="price">About ¥600</span>
+        </li>
+      </ul>
+    </section>
+
+    <section id="tips">
+      <h2>Good to know</h2>
+      <ul class="group">
+        <li>
+          <div class="row-top"><b>Bring passports</b></div>
+          <p>Big shops do tax-free for visitors. You pay the full price, and the tax is refunded at Haneda customs on the way home, before security. Keep receipts and have the items with you to show.</p>
+        </li>
+        <li>
+          <div class="row-top"><b>Wear the boots on the plane</b></div>
+          <p>All luggage comes with us and JAL allows 20 kg a bag. Wear the boots and jackets tomorrow to save weight.</p>
+        </li>
+        <li>
+          <div class="row-top"><b>Hand warmers</b></div>
+          <p>Disposable "kairo" packs from any convenience store. Slip one in each glove and pocket on cold days.</p>
+        </li>
+        <li>
+          <div class="row-top"><b>Sun on snow</b></div>
+          <p>Snow reflects sunlight. Sunscreen on the face and lip balm, even when it's cloudy.</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>Updated 14 December 2026 · Prices are rough estimates</footer>
+</div>
+</body>
+</html>
